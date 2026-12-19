@@ -1,3 +1,18 @@
+@font-face {
+  font-family: Jersey;
+  src: url('fonts/Jersey10.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: Nunito;
+  src: url('fonts/Nunito-Medium.ttf');
+  font-weight: 400 600;
+}
+@font-face {
+  font-family: Nunito;
+  src: url('fonts/Nunito-ExtraBold.ttf');
+  font-weight: 700 900;
+}
 :root {
   color-scheme: dark;
   --ink: #17192e;
@@ -5,9 +20,8 @@
   --gold: #ffd456;
   --cream: #fff5d9;
   font:
-    bold 17px/1.4 Consolas,
-    'Courier New',
-    monospace;
+    800 16px/1.42 Nunito,
+    sans-serif;
   color: var(--cream);
   background: #172036;
 }
@@ -244,7 +258,9 @@ p {
 }
 h2 {
   color: var(--gold);
-  font-size: 1.35em;
+  font:
+    400 2.15em/1 Jersey,
+    sans-serif;
   line-height: 1.15;
 }
 h3 {
@@ -296,14 +312,6 @@ small {
   background: #bcd5e9;
   border: 4px solid #f7dec2;
   flex: none;
-}
-.avatar {
-  flex-direction: column;
-  padding: 0.7em;
-}
-.avatar .portrait {
-  width: 100px;
-  height: 100px;
 }
 input {
   width: 100%;
@@ -462,8 +470,8 @@ kbd {
   display: none;
 }
 .minimap {
-  width: 125px;
-  height: 80px;
+  width: 225px;
+  height: 116px;
   padding: 0;
   border: 3px solid var(--ink);
   border-radius: 0;
@@ -480,11 +488,11 @@ kbd {
 .map button {
   padding: 8px 3px;
   font-size: 0.88em;
-  min-height: 68px;
+  min-height: 44px;
   flex-direction: column;
   gap: 3px;
 }
-.map button:last-child {
+.map button:nth-child(4) {
   grid-column: 1/-1;
 }
 .map span {
@@ -591,8 +599,9 @@ kbd {
     width: 76px;
   }
   .minimap {
-    width: 86px;
-    height: 54px;
+    width: min(165px, 47vw);
+    height: auto;
+    aspect-ratio: 2;
   }
   .dock {
     bottom: 12px;
@@ -634,5 +643,106 @@ kbd {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+dialog:has(.closet),
+dialog:has(.floorplan) {
+  width: min(650px, 96vw);
+}
+.closet {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 18px;
+}
+.model {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: linear-gradient(#96c6eb 0 65%, #acd6a5 65% 72%, #83bb95 72%);
+  border: 3px solid #10162e;
+  box-shadow: inset 0 0 0 3px #fff5d9;
+}
+.model canvas {
+  width: 100%;
+}
+.turn {
+  font-size: 0.9em;
+  min-height: 34px;
+  margin-bottom: 14px;
+}
+.options {
+  display: grid;
+  gap: 7px;
+}
+.picker {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 24% 32px 1fr 32px;
+  background: #151e38;
+  padding: 6px 8px;
+  text-align: center;
+  gap: 4px;
+}
+.picker small {
+  text-align: left;
+}
+.picker button {
+  font: 26px/1 Jersey;
+  min-height: 32px;
+  padding: 0 0 4px;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  color: #53eaff;
+}
+.legend b {
+  color: #fff7e4;
+}
+.floorplan {
+  width: 100%;
+  cursor: pointer;
+  display: block;
+  border: 2px solid #8495ba;
+}
+.tabs button {
+  padding: 6px;
+}
+.area {
+  font:
+    normal 1.45em/1 Jersey,
+    sans-serif;
+  letter-spacing: 0.4px;
+}
+@media (max-width: 600px) {
+  .closet {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .model {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0 1em;
+  }
+  .model canvas {
+    width: 126px;
+  }
+  .turn {
+    margin: 0;
+  }
+  dialog {
+    padding: 18px;
+  }
+  .picker {
+    padding: 2px 6px;
+  }
+  .options {
+    gap: 4px;
+  }
+  .map button {
+    font-size: 0.88em;
+  }
+  .stack {
+    gap: 8px;
   }
 }

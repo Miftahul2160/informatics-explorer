@@ -58,7 +58,11 @@ panel.addEventListener('cancel', (e) => {
 
 export function talk(npc, text, actions = [['Sampai nanti', close]], mood = 'normal') {
   effect('dialog_blip');
-  show(npc.label, '<div class="row">' + portrait(npc.name, mood) + '<p>' + text + '</p></div>', actions);
+  show(
+    npc.label,
+    '<div class="row">' + portrait(npc.name, mood, npc.look) + '<p>' + text + '</p></div>',
+    actions,
+  );
 }
 
 export function help() {
@@ -74,7 +78,7 @@ export function help() {
       <kbd>I / Tab</kbd><span>Ransel dan bekal</span>
       <kbd>Esc</kbd><span>Tutup panel atau jeda</span>
     </div>
-    <p>Ikuti panah kuning atau tekan misi aktif untuk berjalan ke tujuan. Progres tersimpan otomatis di peramban ini.</p>
+    <p>Tangga ada di kedua ujung koridor. Klik misi aktif agar karaktermu berjalan ke tujuan, termasuk pindah lantai. Ajak mahasiswa berdiskusi untuk meraih KP.</p>
   `,
     [['Mengerti', close, true]],
   );

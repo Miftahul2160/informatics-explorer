@@ -1,16 +1,5 @@
 export const art = {};
-export const cast = [
-  'raden',
-  'ajeng',
-  'kaprodi',
-  'asdos',
-  'ict',
-  'dosen_wali',
-  'kahim',
-  'mahasiswa',
-  'mahasiswi',
-  'tendik',
-];
+export { actor, portrait } from './characters.js';
 
 export async function loadArt() {
   const paths = {
@@ -23,12 +12,6 @@ export async function loadArt() {
   };
   const response = await fetch('Asset/objects/_atlas_objek.json');
   for (const name of Object.keys(await response.json())) paths[name] = 'objects/' + name;
-  for (const id of cast) {
-    for (const action of ['idle', 'jalan', 'lari']) {
-      if (action === 'lari' && !['raden', 'ajeng'].includes(id)) continue;
-      paths[id + action] = 'characters/' + id + '/spritesheet/' + id + '_' + action;
-    }
-  }
   await Promise.all(
     Object.entries(paths).map(async ([name, path]) => {
       const img = new Image();
@@ -36,28 +19,6 @@ export async function loadArt() {
       await img.decode();
       art[name] = img;
     }),
-  );
-}
-
-export function actor(ctx, id, x, y, time, face = 0, action = 'idle', scale = 1) {
-  const fps = { idle: 2, jalan: 8, lari: 12 }[action];
-  const frame = Math.floor(time * fps) % (action === 'idle' ? 2 : 4);
-  ctx.drawImage(
-    art[id + action],
-    frame * 48,
-    face * 64,
-    48,
-    64,
-    x - 24 * scale,
-    y - 61 * scale,
-    48 * scale,
-    64 * scale,
-  );
-}
-
-export function portrait(id, mood = 'normal') {
-  return (
-    '<img class="portrait" src="Asset/characters/' + id + '/potret/' + id + '_' + mood + '.png" alt="">'
   );
 }
 

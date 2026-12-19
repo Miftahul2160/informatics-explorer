@@ -2,7 +2,24 @@ import { startLoop } from './core/loop.js';
 import { art, loadArt, portrait, icon } from './render/assets.js';
 import { title } from './render/title.js';
 import { drawWorld, paintCampus, worldPoint } from './render/renderer.js';
-import { destinations, passable, rooms, route, setupCampus, targets, zone } from './world/map.js';
+import { customize } from './ui/creator.js';
+import { campusMap, plan } from './ui/campus.js';
+import { outfit } from './render/characters.js';
+import {
+  floorAt,
+  floorY,
+  floorOf,
+  height,
+  width,
+  origin,
+  updateStudents,
+  passable,
+  rooms,
+  route,
+  setupCampus,
+  targets,
+  zone,
+} from './world/map.js';
 import { story, stages, level, unlocked, goal } from './systems/story.js';
 import { audible, effect, toggleSound, soundtrack } from './systems/audio.js';
 import { menu } from './ui/menu.js';
@@ -58,37 +75,14 @@ function home() {
   soundtrack('menu_utama');
 }
 function create() {
-  let avatar = 'raden';
-  show(
-    'Kartu mahasiswa',
-    `
-    <div class="row">
-      <button class="avatar selected" data-id="raden">${portrait('raden')} Raden</button>
-      <button class="avatar" data-id="ajeng">${portrait('ajeng')} Ajeng</button>
-    </div>
-    <label>Nama panggilan<input maxlength="14" placeholder="Raden" autocomplete="off"></label>
-    ${saved ? '<small>Memulai orientasi baru akan mengganti progres di perangkat ini.</small>' : ''}
-  `,
-    [['Mulai orientasi', begin, true]],
-  );
-  const input = panel.querySelector('input');
-  for (const button of panel.querySelectorAll('.avatar')) {
-    button.onclick = () => {
-      avatar = button.dataset.id;
-      input.placeholder = button.textContent.trim();
-      panel.querySelector('.selected').classList.remove('selected');
-      button.classList.add('selected');
-    };
-  }
-  input.onkeydown = (e) => {
-    if (e.key === 'Enter') begin();
-  };
-  function begin() {
+  customize(saved, (avatar, look, name) => {
     start({
-      name: input.value.trim() || input.placeholder,
       avatar,
+      look,
+      name,
+      layout: 2,
       x: 768,
-      y: 605,
+      y: 1213,
       face: 0,
       action: 'idle',
       stage: 0,
@@ -102,16 +96,29 @@ function create() {
       path: null,
     });
     effect('quest_baru');
-  }
+  });
 }
 function start(data) {
   player = data;
+  player.look ??= outfit(player.avatar);
+  if (player.layout !== 2) {
+    // Legacy saves used two rows of three rooms and a single outdoor strip.
+    const oldRoom = player.y >= 704 ? 6 : Math.floor(player.y / 352) * 3 + Math.floor(player.x / 512);
+    const [ox, oy] = origin(oldRoom);
+    player.x = ox + (oldRoom === 6 ? player.x : player.x % 512);
+    player.y = oy + (oldRoom === 6 ? player.y - 704 : player.y % 352);
+    player.layout = 2;
+  }
+  if (!passable(player.x, player.y, unlocked(player))) {
+    player.x = 768;
+    player.y = 1213;
+  }
   adventure = story(player, save, walk, map);
   stopWalking();
   nearby = null;
   ui.innerHTML = `
     <div class="profile card">
-      ${portrait(player.avatar)}
+      ${portrait(player.avatar, 'normal', player.look)}
       <div>
         <div class="line"><span id="name"></span><small id="level"></small></div>
         <div class="line">${icon('stamina')}<div class="meter"><span id="energy"></span></div><small id="count"></small></div>
@@ -121,7 +128,7 @@ function start(data) {
     </div>
     <div class="area"></div>
     <div class="mission">
-      <button class="minimap" aria-label="Peta kampus"><canvas width="120" height="78"></canvas></button>
+      <button class="minimap" aria-label="Peta kampus"><canvas width="420" height="210"></canvas></button>
       <button class="card" id="track"><div class="goal"></div><div id="objective"></div><small id="guide"></small></button>
     </div>
     <button class="prompt"></button>
@@ -170,26 +177,32 @@ function pause() {
   );
 }
 function map() {
-  const here = zone(player.x, player.y);
-  const active = targets[goal(player)]?.room;
-  const buttons = rooms.map(([name], i) => {
-    const label = here === i ? 'Kamu di sini' : i === 2 && !unlocked(player) ? 'Selesaikan MQ-03' : '';
-    return (
-      '<button>' +
-      name +
-      (active === i ? '<kbd>Tujuan</kbd>' : '') +
-      (label ? '<span>' + label + '</span>' : '') +
-      '</button>'
-    );
-  });
+  stopWalking();
+  campusMap(player, walk);
+}
+function use(id) {
+  const object = targets[id];
+  if (!object.stairs) {
+    if (object.npc) object.face = 0;
+    return adventure.interact(id);
+  }
+  const current = floorAt(player.y);
   show(
-    'Peta Kampus B',
-    '<p>Pilih ruang untuk berjalan ke sana.</p><div class="map">' + buttons.join('') + '</div>',
-    goal(player) ? [['Ikuti misi aktif', () => walk(goal(player)), true]] : [],
+    'Tangga · Lantai ' + current,
+    '<p>Pilih lantai tujuan.</p>',
+    [1, 2, 3]
+      .filter((n) => n !== current)
+      .map((n) => [
+        'Lantai ' + n,
+        () => {
+          player.x = object.x;
+          player.y = floorY(n) + 408;
+          close();
+          save();
+          updateHud();
+        },
+      ]),
   );
-  panel
-    .querySelectorAll('.map button')
-    .forEach((b, i) => (b.onclick = () => walk(null, ...destinations[i])));
 }
 function locked() {
   notify('Ruang Riset terkunci · Selesaikan MQ-03');
@@ -199,7 +212,7 @@ function walk(id, x, y) {
   if (panel.open) close();
   stopWalking();
   if (id) ({ x, y } = targets[id]);
-  if (!unlocked(player) && zone(x, y) === 2) return locked();
+  if (!unlocked(player) && zone(x, y) === 2 && y % 480 < 352) return locked();
   const steps = route(player, x, y, unlocked(player), id ? 51 : 18);
   if (!steps) return notify('Jalur terhalang. Pilih titik lain atau buka peta.');
   path = steps;
@@ -210,26 +223,29 @@ function arrive() {
   const id = destination;
   stopWalking();
   save();
-  if (id && distance(targets[id]) < 70) adventure.interact(id);
+  if (id && distance(targets[id]) < 70) use(id);
 }
 function distance(obj) {
   return Math.hypot(obj.x - player.x, obj.y - player.y);
 }
 function interact() {
   stopWalking();
-  if (nearby) adventure.interact(nearby.id);
+  if (nearby) use(nearby.id);
   else notify('Dekati karakter atau objek dengan tanda misi.');
 }
 canvas.addEventListener('pointerdown', (e) => {
   if (!player || panel.open) return;
   const { x, y } = worldPoint(canvas, e);
   const target = Object.values(targets).find((o) => {
+    if (floorAt(o.y) !== floorAt(player.y)) return false;
+    if (o.stairs) return Math.abs(o.x - x) < 43 && Math.abs(o.y - y) < 41;
     const w = o.npc ? 38 : art[o.name].width;
     const h = o.npc ? 60 : art[o.name].height;
     const above = o.id === goal(player) ? 30 : 12;
     return Math.abs(x - o.x) < w / 2 && y > o.y - h - above && y < o.y + 6;
   });
-  if (x >= 0 && x < 1536 && y >= 0 && y < 992) walk(target?.id, x, y);
+  if (x >= 0 && x < width && y >= 0 && y < height && floorAt(y) === floorAt(player.y))
+    walk(target?.id, x, y);
 });
 
 const directions = {
@@ -296,6 +312,13 @@ function move(dt) {
   let dx = 0,
     dy = 0;
   const next = path[0];
+  if (next && floorAt(next.y) !== floorAt(player.y)) {
+    player.x = next.x;
+    player.y = next.y;
+    path.shift();
+    if (!path.length) arrive();
+    return;
+  }
   if (next) {
     dx = next.x - player.x;
     dy = next.y - player.y;
@@ -315,7 +338,7 @@ function move(dt) {
     return;
   }
   const run = held.has('ShiftLeft') || held.has('ShiftRight');
-  const step = dt * (run ? 206 : 122);
+  const step = dt * (run ? 206 : next ? 166 : 122);
   const ratio = next && length <= step ? 1 : step / length;
   const x = player.x + dx * ratio,
     y = player.y + dy * ratio;
@@ -324,7 +347,8 @@ function move(dt) {
     beforeY = player.y;
   if (passable(x, player.y, open)) player.x = x;
   if (passable(player.x, y, open)) player.y = y;
-  if (!open && zone(x, y) === 2 && !document.querySelector('#toast').textContent) locked();
+  if (!open && zone(x, y) === 2 && y % 480 < 352 && !document.querySelector('#toast').textContent)
+    locked();
   if (next && player.x === next.x && player.y === next.y) {
     path.shift();
     if (!path.length) return arrive();
@@ -347,7 +371,7 @@ function move(dt) {
   if (player.energy <= 0) {
     stopWalking();
     player.x = 760;
-    player.y = 808;
+    player.y = 1544;
     player.energy = 100;
     save();
     show(
@@ -361,7 +385,9 @@ function updateHud() {
   const here = zone(player.x, player.y);
   const [mission, , task] = stages[player.stage];
   const lv = level(player);
-  hud.area.textContent = rooms[here][0];
+  const floor = floorAt(player.y);
+  const hall = player.y < 1440 && player.y % 480 >= 352;
+  hud.area.textContent = 'Lt. ' + floor + ' · ' + (hall ? 'Koridor' : rooms[here][0]);
   hud.level.textContent = 'Lv. ' + lv;
   hud.energy.style.width = player.energy + '%';
   hud.energy.style.background = player.energy < 25 ? '#ef6655' : '#52cd78';
@@ -371,7 +397,12 @@ function updateHud() {
   hud.goal.textContent =
     mission === 4
       ? 'Orientasi selesai'
-      : 'MQ-0' + (mission + 1) + ' · ' + rooms[targets[goal(player)].room][0];
+      : 'MQ-0' +
+        (mission + 1) +
+        ' · ' +
+        rooms[targets[goal(player)].room][0] +
+        ' · Lt. ' +
+        floorOf(targets[goal(player)].room);
   hud.objective.textContent = mission === 4 && player.side === 1 ? 'Sambungkan kabel LAN' : task;
   hud.guide.textContent = path.length
     ? 'Menelusuri rute…'
@@ -382,20 +413,7 @@ function updateHud() {
     .filter((t) => distance(t) < 66)
     .sort((a, b) => distance(a) - distance(b))[0];
   hud.prompt.textContent = nearby ? 'Spasi · ' + nearby.label : '';
-  const c = hud.minimap.firstChild.getContext('2d');
-  c.fillStyle = '#29243a';
-  c.fillRect(0, 0, 120, 78);
-  rooms.forEach((r, i) => {
-    c.fillStyle = i === here ? '#377dba' : i === 2 && !unlocked(player) ? '#413f55' : '#646f8a';
-    c.fillRect((i % 3) * 40 + 2, Math.floor(i / 3) * 27 + 2, i === 6 ? 116 : 36, i === 6 ? 20 : 23);
-  });
-  const target = targets[goal(player)];
-  if (target) {
-    c.fillStyle = '#ffce3c';
-    c.fillRect(target.x / 13 - 2, target.y / 13 - 2, 6, 6);
-  }
-  c.fillStyle = 'white';
-  c.fillRect(player.x / 13 - 1, player.y / 13 - 1, 4, 4);
+  plan(hud.minimap.firstChild, player, floor, false, path);
 }
 let lastHud = 0;
 function update(dt) {
@@ -405,6 +423,7 @@ function update(dt) {
     stopWalking();
     return;
   }
+  updateStudents(dt, player, destination);
   move(dt);
   if (clock - lastHud > 0.075) {
     updateHud();
@@ -424,7 +443,7 @@ try {
   saved = null;
 }
 try {
-  await loadArt();
+  await Promise.all([loadArt(), document.fonts.load('800 16px Nunito')]);
   setupCampus();
   paintCampus();
   home();

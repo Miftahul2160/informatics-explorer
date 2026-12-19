@@ -1,3 +1,4 @@
+import { meet } from './students.js';
 import { targets } from '../world/map.js';
 import { panel, show, close, talk, notify } from '../ui/panel.js';
 import { effect } from './audio.js';
@@ -18,7 +19,7 @@ export const stages = [
   [1, 'pc', 'Perbaiki program di lab'],
   [2, 'wali', 'Pilih jalur bersama Pak Adi'],
   [3, 'project', 'Buat fitur di Ruang Riset'],
-  [3, 'pitch', 'Presentasi di Ruang Dosen'],
+  [3, 'pitch', 'Presentasi di Auditorium'],
   [4, null, 'Demo Day selesai!'],
 ];
 const paths = {
@@ -89,7 +90,13 @@ export function story(p, save, walk, map) {
       choices.push(['Pergi ke misi LAN', () => walk(p.side ? 'panel' : 'ict')]);
     show(
       'Jurnal misi',
-      html + '<div><h3>SQ-01 · Kabel LAN Putus!</h3><small>' + side + '</small></div>',
+      html +
+        '<div><h3>SQ-01 · Kabel LAN Putus!</h3><small>' +
+        side +
+        '</small></div>' +
+        '<small>Teman belajar · ' +
+        (p.friends?.length ?? 0) +
+        '/20 diskusi selesai</small>',
       choices,
     );
   }
@@ -253,6 +260,7 @@ export function story(p, save, walk, map) {
 
   function interact(id) {
     const obj = targets[id];
+    if (obj.student !== undefined) return meet(obj, p, save, map);
     const speak = (text, actions, mood) => talk(obj, text, actions, mood);
     if (id === 'board') return log();
     if (id === 'plan') return map();
@@ -303,7 +311,7 @@ export function story(p, save, walk, map) {
     }
     if (id === 'kaprodi' && p.stage === 0)
       return speak(
-        'Selamat datang! Aplikasi orientasi Kampus Connect mendadak gagal mencari ruangan. Demo Day sudah dekat. Bisa bantu tim ICT di lab sebelah utara?',
+        'Selamat datang! Aplikasi orientasi Kampus Connect mendadak gagal mencari ruangan. Demo Day sudah dekat. Bisa bantu tim ICT di lab lantai 2?',
         [['Siap, Bu! Mulai orientasi', () => progress('MQ-01 · Temui teknisi ICT'), true]],
       );
     if (id === 'ict' && p.stage === 1)
@@ -377,14 +385,26 @@ export function story(p, save, walk, map) {
         p.side === 2
           ? 'Semua meja sudah tersambung. Terima kasih!'
           : 'Panel LAN ada di pojok kanan atas lab.',
-      wali: 'Temui Kak Dita di lab untuk latihan sebelum Demo Day. Ruang Riset ada di utara sini.',
+      wali: 'Temui Kak Dita di lab untuk latihan sebelum Demo Day. Ruang Riset ada di lantai 2.',
       nina: 'Flashdisk biru? Coba lihat meja di sebelah kiri. Aku juga menaruh buku algoritma di meja kanan.',
       kahim:
         'Kami mengadakan hackathon untuk menguji ide. Mulai dari satu masalah teman sekelas, lalu buat prototipe kecil.',
       tendik: 'Papan kiri memuat misi aktif. Denah di kanan bisa memandumu langsung ke ruangan.',
       bayu: 'Kalau capek, ambil bekal di kedai. Kopi dan nasi kotak bisa disimpan di ransel.',
     };
-    if (obj.npc) return speak(tips[id]);
+    if (obj.npc) {
+      const links = {
+        kaprodi: ['Lihat jurnal misi', log],
+        tendik: ['Lihat denah', map],
+        asdos: ['Ke buku algoritma', () => walk('book')],
+        ict: ['Lihat panel', () => walk('panel')],
+        nina: ['Lihat meja baca', () => walk('drive')],
+        bayu: ['Mampir ke kedai', () => walk('food')],
+        wali: ['Ke auditorium', () => walk('pitch')],
+        kahim: ['Temui Dosen Wali', () => walk('wali')],
+      };
+      return speak(tips[id], [links[id], ['Sampai nanti', close]]);
+    }
     const notes = {
       drive:
         p.stage >= 4
@@ -398,7 +418,7 @@ export function story(p, save, walk, map) {
         p.stage >= 5
           ? 'Pencari ruang sudah aktif.'
           : 'Komputer menunggu flashdisk materi dari misi Kak Dita.',
-      project: 'Prototipe sudah siap. Podium ada di Ruang Dosen.',
+      project: 'Prototipe sudah siap. Podium ada di Auditorium lantai 1.',
       pitch:
         p.stage === 8
           ? 'Demo Day selesai. Medali ada di ransel.'
