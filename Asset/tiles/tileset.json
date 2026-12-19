@@ -1,0 +1,638 @@
+{
+ "tile_size": 32,
+ "interior": {
+  "file": "tiles/tileset_interior.png",
+  "tiles": {
+   "lantai_keramik_lobi": {
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 0
+   },
+   "lantai_keramik_lobi_2": {
+    "x": 32,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 0
+   },
+   "lantai_lab": {
+    "x": 64,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 0
+   },
+   "lantai_kayu_himpunan": {
+    "x": 96,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 0
+   },
+   "karpet_biru_ruang_dosen": {
+    "x": 128,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 0
+   },
+   "karpet_merah_perpustakaan": {
+    "x": 160,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 5,
+    "row": 0
+   },
+   "lantai_teraso_kantin": {
+    "x": 192,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 6,
+    "row": 0
+   },
+   "lantai_beton_selasar": {
+    "x": 224,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 7,
+    "row": 0
+   },
+   "dinding_atas_polos": {
+    "x": 0,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 1
+   },
+   "dinding_atas_jendela": {
+    "x": 32,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 1
+   },
+   "dinding_atas_ac": {
+    "x": 64,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 1
+   },
+   "dinding_bawah_polos": {
+    "x": 96,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 1
+   },
+   "dinding_bawah_stopkontak": {
+    "x": 128,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 1
+   },
+   "atap_dinding_tl": {
+    "x": 0,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 2
+   },
+   "atap_dinding_t": {
+    "x": 32,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 2
+   },
+   "atap_dinding_tr": {
+    "x": 64,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 2
+   },
+   "atap_dinding_l": {
+    "x": 96,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 2
+   },
+   "atap_dinding_c": {
+    "x": 128,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 2
+   },
+   "atap_dinding_r": {
+    "x": 160,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 5,
+    "row": 2
+   },
+   "atap_dinding_bl": {
+    "x": 192,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 6,
+    "row": 2
+   },
+   "atap_dinding_b": {
+    "x": 224,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 7,
+    "row": 2
+   },
+   "atap_dinding_br": {
+    "x": 0,
+    "y": 96,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 3
+   },
+   "pintu_kayu": {
+    "x": 0,
+    "y": 128,
+    "w": 32,
+    "h": 64,
+    "col": 0,
+    "row": 4
+   },
+   "pintu_terbuka": {
+    "x": 32,
+    "y": 128,
+    "w": 32,
+    "h": 64,
+    "col": 1,
+    "row": 4
+   },
+   "pintu_kaca_lobi": {
+    "x": 64,
+    "y": 128,
+    "w": 32,
+    "h": 64,
+    "col": 2,
+    "row": 4
+   },
+   "pintu_terkunci": {
+    "x": 96,
+    "y": 128,
+    "w": 32,
+    "h": 64,
+    "col": 3,
+    "row": 4
+   },
+   "pintu_lab": {
+    "x": 128,
+    "y": 128,
+    "w": 32,
+    "h": 64,
+    "col": 4,
+    "row": 4
+   }
+  }
+ },
+ "eksterior": {
+  "file": "tiles/tileset_eksterior.png",
+  "tiles": {
+   "rumput_1": {
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 0
+   },
+   "rumput_2": {
+    "x": 32,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 0
+   },
+   "rumput_3": {
+    "x": 64,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 0
+   },
+   "rumput_bunga": {
+    "x": 96,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 0
+   },
+   "paving": {
+    "x": 128,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 0
+   },
+   "tanah_taman": {
+    "x": 160,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "col": 5,
+    "row": 0
+   },
+   "transisi_rumput_paving_00": {
+    "x": 0,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 1
+   },
+   "transisi_rumput_paving_01": {
+    "x": 32,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 1
+   },
+   "transisi_rumput_paving_02": {
+    "x": 64,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 1
+   },
+   "transisi_rumput_paving_03": {
+    "x": 96,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 1
+   },
+   "transisi_rumput_paving_04": {
+    "x": 128,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 1
+   },
+   "transisi_rumput_paving_05": {
+    "x": 160,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 5,
+    "row": 1
+   },
+   "transisi_rumput_paving_06": {
+    "x": 192,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 6,
+    "row": 1
+   },
+   "transisi_rumput_paving_07": {
+    "x": 224,
+    "y": 32,
+    "w": 32,
+    "h": 32,
+    "col": 7,
+    "row": 1
+   },
+   "transisi_rumput_paving_08": {
+    "x": 0,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 2
+   },
+   "transisi_rumput_paving_09": {
+    "x": 32,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 2
+   },
+   "transisi_rumput_paving_10": {
+    "x": 64,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 2
+   },
+   "transisi_rumput_paving_11": {
+    "x": 96,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 2
+   },
+   "transisi_rumput_paving_12": {
+    "x": 128,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 2
+   },
+   "transisi_rumput_paving_13": {
+    "x": 160,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 5,
+    "row": 2
+   },
+   "transisi_rumput_paving_14": {
+    "x": 192,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 6,
+    "row": 2
+   },
+   "transisi_rumput_paving_15": {
+    "x": 224,
+    "y": 64,
+    "w": 32,
+    "h": 32,
+    "col": 7,
+    "row": 2
+   },
+   "transisi_rumput_tanah_00": {
+    "x": 0,
+    "y": 96,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 3
+   },
+   "transisi_rumput_tanah_01": {
+    "x": 32,
+    "y": 96,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 3
+   },
+   "transisi_rumput_tanah_02": {
+    "x": 64,
+    "y": 96,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 3
+   },
+   "transisi_rumput_tanah_03": {
+    "x": 96,
+    "y": 96,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 3
+   },
+   "transisi_rumput_tanah_04": {
+    "x": 128,
+    "y": 96,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 3
+   },
+   "transisi_rumput_tanah_05": {
+    "x": 160,
+    "y": 96,
+    "w": 32,
+    "h": 32,
+    "col": 5,
+    "row": 3
+   },
+   "transisi_rumput_tanah_06": {
+    "x": 192,
+    "y": 96,
+    "w": 32,
+    "h": 32,
+    "col": 6,
+    "row": 3
+   },
+   "transisi_rumput_tanah_07": {
+    "x": 224,
+    "y": 96,
+    "w": 32,
+    "h": 32,
+    "col": 7,
+    "row": 3
+   },
+   "transisi_rumput_tanah_08": {
+    "x": 0,
+    "y": 128,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 4
+   },
+   "transisi_rumput_tanah_09": {
+    "x": 32,
+    "y": 128,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 4
+   },
+   "transisi_rumput_tanah_10": {
+    "x": 64,
+    "y": 128,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 4
+   },
+   "transisi_rumput_tanah_11": {
+    "x": 96,
+    "y": 128,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 4
+   },
+   "transisi_rumput_tanah_12": {
+    "x": 128,
+    "y": 128,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 4
+   },
+   "transisi_rumput_tanah_13": {
+    "x": 160,
+    "y": 128,
+    "w": 32,
+    "h": 32,
+    "col": 5,
+    "row": 4
+   },
+   "transisi_rumput_tanah_14": {
+    "x": 192,
+    "y": 128,
+    "w": 32,
+    "h": 32,
+    "col": 6,
+    "row": 4
+   },
+   "transisi_rumput_tanah_15": {
+    "x": 224,
+    "y": 128,
+    "w": 32,
+    "h": 32,
+    "col": 7,
+    "row": 4
+   },
+   "gedung_dinding_atas": {
+    "x": 0,
+    "y": 160,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 5
+   },
+   "gedung_dinding_atas_jendela": {
+    "x": 32,
+    "y": 160,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 5
+   },
+   "gedung_dinding_bawah": {
+    "x": 64,
+    "y": 160,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 5
+   },
+   "gedung_dinding_bawah_jendela": {
+    "x": 96,
+    "y": 160,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 5
+   },
+   "atap_gedung_tl": {
+    "x": 128,
+    "y": 160,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 5
+   },
+   "atap_gedung_t": {
+    "x": 160,
+    "y": 160,
+    "w": 32,
+    "h": 32,
+    "col": 5,
+    "row": 5
+   },
+   "atap_gedung_tr": {
+    "x": 192,
+    "y": 160,
+    "w": 32,
+    "h": 32,
+    "col": 6,
+    "row": 5
+   },
+   "atap_gedung_l": {
+    "x": 224,
+    "y": 160,
+    "w": 32,
+    "h": 32,
+    "col": 7,
+    "row": 5
+   },
+   "atap_gedung_c": {
+    "x": 0,
+    "y": 192,
+    "w": 32,
+    "h": 32,
+    "col": 0,
+    "row": 6
+   },
+   "atap_gedung_r": {
+    "x": 32,
+    "y": 192,
+    "w": 32,
+    "h": 32,
+    "col": 1,
+    "row": 6
+   },
+   "atap_gedung_bl": {
+    "x": 64,
+    "y": 192,
+    "w": 32,
+    "h": 32,
+    "col": 2,
+    "row": 6
+   },
+   "atap_gedung_b": {
+    "x": 96,
+    "y": 192,
+    "w": 32,
+    "h": 32,
+    "col": 3,
+    "row": 6
+   },
+   "atap_gedung_br": {
+    "x": 128,
+    "y": 192,
+    "w": 32,
+    "h": 32,
+    "col": 4,
+    "row": 6
+   }
+  }
+ },
+ "catatan_transisi": "Indeks 00-15 memakai bit sudut: kiri-atas=1, kanan-atas=2, kiri-bawah=4, kanan-bawah=8. Bit bernilai 1 berarti sudut itu paving/tanah; 0 berarti rumput."
+}

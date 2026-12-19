@@ -1,0 +1,524 @@
+{
+  "frame_width": 48,
+  "frame_height": 64,
+  "anchor_kaki": [
+    24,
+    61
+  ],
+  "urutan_baris_spritesheet": [
+    "hadap_bawah",
+    "hadap_kiri",
+    "hadap_kanan",
+    "hadap_atas"
+  ],
+  "animasi": {
+    "idle": {
+      "frame": 2,
+      "fps": 2
+    },
+    "jalan": {
+      "frame": 4,
+      "fps": 8
+    },
+    "lari": {
+      "frame": 4,
+      "fps": 12
+    }
+  },
+  "karakter": {
+    "raden": {
+      "nama": "Raden (Protagonis)",
+      "spritesheet": {
+        "idle": "characters/raden/spritesheet/raden_idle.png",
+        "jalan": "characters/raden/spritesheet/raden_jalan.png",
+        "lari": "characters/raden/spritesheet/raden_lari.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/raden/hadap_bawah/idle_1.png",
+          "characters/raden/hadap_bawah/idle_2.png",
+          "characters/raden/hadap_bawah/jalan_1.png",
+          "characters/raden/hadap_bawah/jalan_2.png",
+          "characters/raden/hadap_bawah/jalan_3.png",
+          "characters/raden/hadap_bawah/jalan_4.png",
+          "characters/raden/hadap_bawah/lari_1.png",
+          "characters/raden/hadap_bawah/lari_2.png",
+          "characters/raden/hadap_bawah/lari_3.png",
+          "characters/raden/hadap_bawah/lari_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/raden/hadap_kiri/idle_1.png",
+          "characters/raden/hadap_kiri/idle_2.png",
+          "characters/raden/hadap_kiri/jalan_1.png",
+          "characters/raden/hadap_kiri/jalan_2.png",
+          "characters/raden/hadap_kiri/jalan_3.png",
+          "characters/raden/hadap_kiri/jalan_4.png",
+          "characters/raden/hadap_kiri/lari_1.png",
+          "characters/raden/hadap_kiri/lari_2.png",
+          "characters/raden/hadap_kiri/lari_3.png",
+          "characters/raden/hadap_kiri/lari_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/raden/hadap_kanan/idle_1.png",
+          "characters/raden/hadap_kanan/idle_2.png",
+          "characters/raden/hadap_kanan/jalan_1.png",
+          "characters/raden/hadap_kanan/jalan_2.png",
+          "characters/raden/hadap_kanan/jalan_3.png",
+          "characters/raden/hadap_kanan/jalan_4.png",
+          "characters/raden/hadap_kanan/lari_1.png",
+          "characters/raden/hadap_kanan/lari_2.png",
+          "characters/raden/hadap_kanan/lari_3.png",
+          "characters/raden/hadap_kanan/lari_4.png"
+        ],
+        "hadap_atas": [
+          "characters/raden/hadap_atas/idle_1.png",
+          "characters/raden/hadap_atas/idle_2.png",
+          "characters/raden/hadap_atas/jalan_1.png",
+          "characters/raden/hadap_atas/jalan_2.png",
+          "characters/raden/hadap_atas/jalan_3.png",
+          "characters/raden/hadap_atas/jalan_4.png",
+          "characters/raden/hadap_atas/lari_1.png",
+          "characters/raden/hadap_atas/lari_2.png",
+          "characters/raden/hadap_atas/lari_3.png",
+          "characters/raden/hadap_atas/lari_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/raden/potret/raden_normal.png",
+        "senang": "characters/raden/potret/raden_senang.png",
+        "bingung": "characters/raden/potret/raden_bingung.png"
+      }
+    },
+    "ajeng": {
+      "nama": "Ajeng (Protagonis)",
+      "spritesheet": {
+        "idle": "characters/ajeng/spritesheet/ajeng_idle.png",
+        "jalan": "characters/ajeng/spritesheet/ajeng_jalan.png",
+        "lari": "characters/ajeng/spritesheet/ajeng_lari.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/ajeng/hadap_bawah/idle_1.png",
+          "characters/ajeng/hadap_bawah/idle_2.png",
+          "characters/ajeng/hadap_bawah/jalan_1.png",
+          "characters/ajeng/hadap_bawah/jalan_2.png",
+          "characters/ajeng/hadap_bawah/jalan_3.png",
+          "characters/ajeng/hadap_bawah/jalan_4.png",
+          "characters/ajeng/hadap_bawah/lari_1.png",
+          "characters/ajeng/hadap_bawah/lari_2.png",
+          "characters/ajeng/hadap_bawah/lari_3.png",
+          "characters/ajeng/hadap_bawah/lari_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/ajeng/hadap_kiri/idle_1.png",
+          "characters/ajeng/hadap_kiri/idle_2.png",
+          "characters/ajeng/hadap_kiri/jalan_1.png",
+          "characters/ajeng/hadap_kiri/jalan_2.png",
+          "characters/ajeng/hadap_kiri/jalan_3.png",
+          "characters/ajeng/hadap_kiri/jalan_4.png",
+          "characters/ajeng/hadap_kiri/lari_1.png",
+          "characters/ajeng/hadap_kiri/lari_2.png",
+          "characters/ajeng/hadap_kiri/lari_3.png",
+          "characters/ajeng/hadap_kiri/lari_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/ajeng/hadap_kanan/idle_1.png",
+          "characters/ajeng/hadap_kanan/idle_2.png",
+          "characters/ajeng/hadap_kanan/jalan_1.png",
+          "characters/ajeng/hadap_kanan/jalan_2.png",
+          "characters/ajeng/hadap_kanan/jalan_3.png",
+          "characters/ajeng/hadap_kanan/jalan_4.png",
+          "characters/ajeng/hadap_kanan/lari_1.png",
+          "characters/ajeng/hadap_kanan/lari_2.png",
+          "characters/ajeng/hadap_kanan/lari_3.png",
+          "characters/ajeng/hadap_kanan/lari_4.png"
+        ],
+        "hadap_atas": [
+          "characters/ajeng/hadap_atas/idle_1.png",
+          "characters/ajeng/hadap_atas/idle_2.png",
+          "characters/ajeng/hadap_atas/jalan_1.png",
+          "characters/ajeng/hadap_atas/jalan_2.png",
+          "characters/ajeng/hadap_atas/jalan_3.png",
+          "characters/ajeng/hadap_atas/jalan_4.png",
+          "characters/ajeng/hadap_atas/lari_1.png",
+          "characters/ajeng/hadap_atas/lari_2.png",
+          "characters/ajeng/hadap_atas/lari_3.png",
+          "characters/ajeng/hadap_atas/lari_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/ajeng/potret/ajeng_normal.png",
+        "senang": "characters/ajeng/potret/ajeng_senang.png",
+        "bingung": "characters/ajeng/potret/ajeng_bingung.png"
+      }
+    },
+    "kaprodi": {
+      "nama": "Kaprodi",
+      "spritesheet": {
+        "idle": "characters/kaprodi/spritesheet/kaprodi_idle.png",
+        "jalan": "characters/kaprodi/spritesheet/kaprodi_jalan.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/kaprodi/hadap_bawah/idle_1.png",
+          "characters/kaprodi/hadap_bawah/idle_2.png",
+          "characters/kaprodi/hadap_bawah/jalan_1.png",
+          "characters/kaprodi/hadap_bawah/jalan_2.png",
+          "characters/kaprodi/hadap_bawah/jalan_3.png",
+          "characters/kaprodi/hadap_bawah/jalan_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/kaprodi/hadap_kiri/idle_1.png",
+          "characters/kaprodi/hadap_kiri/idle_2.png",
+          "characters/kaprodi/hadap_kiri/jalan_1.png",
+          "characters/kaprodi/hadap_kiri/jalan_2.png",
+          "characters/kaprodi/hadap_kiri/jalan_3.png",
+          "characters/kaprodi/hadap_kiri/jalan_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/kaprodi/hadap_kanan/idle_1.png",
+          "characters/kaprodi/hadap_kanan/idle_2.png",
+          "characters/kaprodi/hadap_kanan/jalan_1.png",
+          "characters/kaprodi/hadap_kanan/jalan_2.png",
+          "characters/kaprodi/hadap_kanan/jalan_3.png",
+          "characters/kaprodi/hadap_kanan/jalan_4.png"
+        ],
+        "hadap_atas": [
+          "characters/kaprodi/hadap_atas/idle_1.png",
+          "characters/kaprodi/hadap_atas/idle_2.png",
+          "characters/kaprodi/hadap_atas/jalan_1.png",
+          "characters/kaprodi/hadap_atas/jalan_2.png",
+          "characters/kaprodi/hadap_atas/jalan_3.png",
+          "characters/kaprodi/hadap_atas/jalan_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/kaprodi/potret/kaprodi_normal.png",
+        "senang": "characters/kaprodi/potret/kaprodi_senang.png",
+        "bingung": "characters/kaprodi/potret/kaprodi_bingung.png"
+      }
+    },
+    "dosen_wali": {
+      "nama": "Dosen Wali",
+      "spritesheet": {
+        "idle": "characters/dosen_wali/spritesheet/dosen_wali_idle.png",
+        "jalan": "characters/dosen_wali/spritesheet/dosen_wali_jalan.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/dosen_wali/hadap_bawah/idle_1.png",
+          "characters/dosen_wali/hadap_bawah/idle_2.png",
+          "characters/dosen_wali/hadap_bawah/jalan_1.png",
+          "characters/dosen_wali/hadap_bawah/jalan_2.png",
+          "characters/dosen_wali/hadap_bawah/jalan_3.png",
+          "characters/dosen_wali/hadap_bawah/jalan_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/dosen_wali/hadap_kiri/idle_1.png",
+          "characters/dosen_wali/hadap_kiri/idle_2.png",
+          "characters/dosen_wali/hadap_kiri/jalan_1.png",
+          "characters/dosen_wali/hadap_kiri/jalan_2.png",
+          "characters/dosen_wali/hadap_kiri/jalan_3.png",
+          "characters/dosen_wali/hadap_kiri/jalan_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/dosen_wali/hadap_kanan/idle_1.png",
+          "characters/dosen_wali/hadap_kanan/idle_2.png",
+          "characters/dosen_wali/hadap_kanan/jalan_1.png",
+          "characters/dosen_wali/hadap_kanan/jalan_2.png",
+          "characters/dosen_wali/hadap_kanan/jalan_3.png",
+          "characters/dosen_wali/hadap_kanan/jalan_4.png"
+        ],
+        "hadap_atas": [
+          "characters/dosen_wali/hadap_atas/idle_1.png",
+          "characters/dosen_wali/hadap_atas/idle_2.png",
+          "characters/dosen_wali/hadap_atas/jalan_1.png",
+          "characters/dosen_wali/hadap_atas/jalan_2.png",
+          "characters/dosen_wali/hadap_atas/jalan_3.png",
+          "characters/dosen_wali/hadap_atas/jalan_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/dosen_wali/potret/dosen_wali_normal.png",
+        "senang": "characters/dosen_wali/potret/dosen_wali_senang.png",
+        "bingung": "characters/dosen_wali/potret/dosen_wali_bingung.png"
+      }
+    },
+    "asdos": {
+      "nama": "Asisten Dosen",
+      "spritesheet": {
+        "idle": "characters/asdos/spritesheet/asdos_idle.png",
+        "jalan": "characters/asdos/spritesheet/asdos_jalan.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/asdos/hadap_bawah/idle_1.png",
+          "characters/asdos/hadap_bawah/idle_2.png",
+          "characters/asdos/hadap_bawah/jalan_1.png",
+          "characters/asdos/hadap_bawah/jalan_2.png",
+          "characters/asdos/hadap_bawah/jalan_3.png",
+          "characters/asdos/hadap_bawah/jalan_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/asdos/hadap_kiri/idle_1.png",
+          "characters/asdos/hadap_kiri/idle_2.png",
+          "characters/asdos/hadap_kiri/jalan_1.png",
+          "characters/asdos/hadap_kiri/jalan_2.png",
+          "characters/asdos/hadap_kiri/jalan_3.png",
+          "characters/asdos/hadap_kiri/jalan_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/asdos/hadap_kanan/idle_1.png",
+          "characters/asdos/hadap_kanan/idle_2.png",
+          "characters/asdos/hadap_kanan/jalan_1.png",
+          "characters/asdos/hadap_kanan/jalan_2.png",
+          "characters/asdos/hadap_kanan/jalan_3.png",
+          "characters/asdos/hadap_kanan/jalan_4.png"
+        ],
+        "hadap_atas": [
+          "characters/asdos/hadap_atas/idle_1.png",
+          "characters/asdos/hadap_atas/idle_2.png",
+          "characters/asdos/hadap_atas/jalan_1.png",
+          "characters/asdos/hadap_atas/jalan_2.png",
+          "characters/asdos/hadap_atas/jalan_3.png",
+          "characters/asdos/hadap_atas/jalan_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/asdos/potret/asdos_normal.png",
+        "senang": "characters/asdos/potret/asdos_senang.png",
+        "bingung": "characters/asdos/potret/asdos_bingung.png"
+      }
+    },
+    "ict": {
+      "nama": "ICT / Teknisi",
+      "spritesheet": {
+        "idle": "characters/ict/spritesheet/ict_idle.png",
+        "jalan": "characters/ict/spritesheet/ict_jalan.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/ict/hadap_bawah/idle_1.png",
+          "characters/ict/hadap_bawah/idle_2.png",
+          "characters/ict/hadap_bawah/jalan_1.png",
+          "characters/ict/hadap_bawah/jalan_2.png",
+          "characters/ict/hadap_bawah/jalan_3.png",
+          "characters/ict/hadap_bawah/jalan_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/ict/hadap_kiri/idle_1.png",
+          "characters/ict/hadap_kiri/idle_2.png",
+          "characters/ict/hadap_kiri/jalan_1.png",
+          "characters/ict/hadap_kiri/jalan_2.png",
+          "characters/ict/hadap_kiri/jalan_3.png",
+          "characters/ict/hadap_kiri/jalan_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/ict/hadap_kanan/idle_1.png",
+          "characters/ict/hadap_kanan/idle_2.png",
+          "characters/ict/hadap_kanan/jalan_1.png",
+          "characters/ict/hadap_kanan/jalan_2.png",
+          "characters/ict/hadap_kanan/jalan_3.png",
+          "characters/ict/hadap_kanan/jalan_4.png"
+        ],
+        "hadap_atas": [
+          "characters/ict/hadap_atas/idle_1.png",
+          "characters/ict/hadap_atas/idle_2.png",
+          "characters/ict/hadap_atas/jalan_1.png",
+          "characters/ict/hadap_atas/jalan_2.png",
+          "characters/ict/hadap_atas/jalan_3.png",
+          "characters/ict/hadap_atas/jalan_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/ict/potret/ict_normal.png",
+        "senang": "characters/ict/potret/ict_senang.png",
+        "bingung": "characters/ict/potret/ict_bingung.png"
+      }
+    },
+    "kahim": {
+      "nama": "Ketua Himpunan",
+      "spritesheet": {
+        "idle": "characters/kahim/spritesheet/kahim_idle.png",
+        "jalan": "characters/kahim/spritesheet/kahim_jalan.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/kahim/hadap_bawah/idle_1.png",
+          "characters/kahim/hadap_bawah/idle_2.png",
+          "characters/kahim/hadap_bawah/jalan_1.png",
+          "characters/kahim/hadap_bawah/jalan_2.png",
+          "characters/kahim/hadap_bawah/jalan_3.png",
+          "characters/kahim/hadap_bawah/jalan_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/kahim/hadap_kiri/idle_1.png",
+          "characters/kahim/hadap_kiri/idle_2.png",
+          "characters/kahim/hadap_kiri/jalan_1.png",
+          "characters/kahim/hadap_kiri/jalan_2.png",
+          "characters/kahim/hadap_kiri/jalan_3.png",
+          "characters/kahim/hadap_kiri/jalan_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/kahim/hadap_kanan/idle_1.png",
+          "characters/kahim/hadap_kanan/idle_2.png",
+          "characters/kahim/hadap_kanan/jalan_1.png",
+          "characters/kahim/hadap_kanan/jalan_2.png",
+          "characters/kahim/hadap_kanan/jalan_3.png",
+          "characters/kahim/hadap_kanan/jalan_4.png"
+        ],
+        "hadap_atas": [
+          "characters/kahim/hadap_atas/idle_1.png",
+          "characters/kahim/hadap_atas/idle_2.png",
+          "characters/kahim/hadap_atas/jalan_1.png",
+          "characters/kahim/hadap_atas/jalan_2.png",
+          "characters/kahim/hadap_atas/jalan_3.png",
+          "characters/kahim/hadap_atas/jalan_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/kahim/potret/kahim_normal.png",
+        "senang": "characters/kahim/potret/kahim_senang.png",
+        "bingung": "characters/kahim/potret/kahim_bingung.png"
+      }
+    },
+    "mahasiswa": {
+      "nama": "Mahasiswa",
+      "spritesheet": {
+        "idle": "characters/mahasiswa/spritesheet/mahasiswa_idle.png",
+        "jalan": "characters/mahasiswa/spritesheet/mahasiswa_jalan.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/mahasiswa/hadap_bawah/idle_1.png",
+          "characters/mahasiswa/hadap_bawah/idle_2.png",
+          "characters/mahasiswa/hadap_bawah/jalan_1.png",
+          "characters/mahasiswa/hadap_bawah/jalan_2.png",
+          "characters/mahasiswa/hadap_bawah/jalan_3.png",
+          "characters/mahasiswa/hadap_bawah/jalan_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/mahasiswa/hadap_kiri/idle_1.png",
+          "characters/mahasiswa/hadap_kiri/idle_2.png",
+          "characters/mahasiswa/hadap_kiri/jalan_1.png",
+          "characters/mahasiswa/hadap_kiri/jalan_2.png",
+          "characters/mahasiswa/hadap_kiri/jalan_3.png",
+          "characters/mahasiswa/hadap_kiri/jalan_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/mahasiswa/hadap_kanan/idle_1.png",
+          "characters/mahasiswa/hadap_kanan/idle_2.png",
+          "characters/mahasiswa/hadap_kanan/jalan_1.png",
+          "characters/mahasiswa/hadap_kanan/jalan_2.png",
+          "characters/mahasiswa/hadap_kanan/jalan_3.png",
+          "characters/mahasiswa/hadap_kanan/jalan_4.png"
+        ],
+        "hadap_atas": [
+          "characters/mahasiswa/hadap_atas/idle_1.png",
+          "characters/mahasiswa/hadap_atas/idle_2.png",
+          "characters/mahasiswa/hadap_atas/jalan_1.png",
+          "characters/mahasiswa/hadap_atas/jalan_2.png",
+          "characters/mahasiswa/hadap_atas/jalan_3.png",
+          "characters/mahasiswa/hadap_atas/jalan_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/mahasiswa/potret/mahasiswa_normal.png",
+        "senang": "characters/mahasiswa/potret/mahasiswa_senang.png",
+        "bingung": "characters/mahasiswa/potret/mahasiswa_bingung.png"
+      }
+    },
+    "mahasiswi": {
+      "nama": "Mahasiswi",
+      "spritesheet": {
+        "idle": "characters/mahasiswi/spritesheet/mahasiswi_idle.png",
+        "jalan": "characters/mahasiswi/spritesheet/mahasiswi_jalan.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/mahasiswi/hadap_bawah/idle_1.png",
+          "characters/mahasiswi/hadap_bawah/idle_2.png",
+          "characters/mahasiswi/hadap_bawah/jalan_1.png",
+          "characters/mahasiswi/hadap_bawah/jalan_2.png",
+          "characters/mahasiswi/hadap_bawah/jalan_3.png",
+          "characters/mahasiswi/hadap_bawah/jalan_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/mahasiswi/hadap_kiri/idle_1.png",
+          "characters/mahasiswi/hadap_kiri/idle_2.png",
+          "characters/mahasiswi/hadap_kiri/jalan_1.png",
+          "characters/mahasiswi/hadap_kiri/jalan_2.png",
+          "characters/mahasiswi/hadap_kiri/jalan_3.png",
+          "characters/mahasiswi/hadap_kiri/jalan_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/mahasiswi/hadap_kanan/idle_1.png",
+          "characters/mahasiswi/hadap_kanan/idle_2.png",
+          "characters/mahasiswi/hadap_kanan/jalan_1.png",
+          "characters/mahasiswi/hadap_kanan/jalan_2.png",
+          "characters/mahasiswi/hadap_kanan/jalan_3.png",
+          "characters/mahasiswi/hadap_kanan/jalan_4.png"
+        ],
+        "hadap_atas": [
+          "characters/mahasiswi/hadap_atas/idle_1.png",
+          "characters/mahasiswi/hadap_atas/idle_2.png",
+          "characters/mahasiswi/hadap_atas/jalan_1.png",
+          "characters/mahasiswi/hadap_atas/jalan_2.png",
+          "characters/mahasiswi/hadap_atas/jalan_3.png",
+          "characters/mahasiswi/hadap_atas/jalan_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/mahasiswi/potret/mahasiswi_normal.png",
+        "senang": "characters/mahasiswi/potret/mahasiswi_senang.png",
+        "bingung": "characters/mahasiswi/potret/mahasiswi_bingung.png"
+      }
+    },
+    "tendik": {
+      "nama": "Tendik / Petugas",
+      "spritesheet": {
+        "idle": "characters/tendik/spritesheet/tendik_idle.png",
+        "jalan": "characters/tendik/spritesheet/tendik_jalan.png"
+      },
+      "frame": {
+        "hadap_bawah": [
+          "characters/tendik/hadap_bawah/idle_1.png",
+          "characters/tendik/hadap_bawah/idle_2.png",
+          "characters/tendik/hadap_bawah/jalan_1.png",
+          "characters/tendik/hadap_bawah/jalan_2.png",
+          "characters/tendik/hadap_bawah/jalan_3.png",
+          "characters/tendik/hadap_bawah/jalan_4.png"
+        ],
+        "hadap_kiri": [
+          "characters/tendik/hadap_kiri/idle_1.png",
+          "characters/tendik/hadap_kiri/idle_2.png",
+          "characters/tendik/hadap_kiri/jalan_1.png",
+          "characters/tendik/hadap_kiri/jalan_2.png",
+          "characters/tendik/hadap_kiri/jalan_3.png",
+          "characters/tendik/hadap_kiri/jalan_4.png"
+        ],
+        "hadap_kanan": [
+          "characters/tendik/hadap_kanan/idle_1.png",
+          "characters/tendik/hadap_kanan/idle_2.png",
+          "characters/tendik/hadap_kanan/jalan_1.png",
+          "characters/tendik/hadap_kanan/jalan_2.png",
+          "characters/tendik/hadap_kanan/jalan_3.png",
+          "characters/tendik/hadap_kanan/jalan_4.png"
+        ],
+        "hadap_atas": [
+          "characters/tendik/hadap_atas/idle_1.png",
+          "characters/tendik/hadap_atas/idle_2.png",
+          "characters/tendik/hadap_atas/jalan_1.png",
+          "characters/tendik/hadap_atas/jalan_2.png",
+          "characters/tendik/hadap_atas/jalan_3.png",
+          "characters/tendik/hadap_atas/jalan_4.png"
+        ]
+      },
+      "potret": {
+        "normal": "characters/tendik/potret/tendik_normal.png",
+        "senang": "characters/tendik/potret/tendik_senang.png",
+        "bingung": "characters/tendik/potret/tendik_bingung.png"
+      }
+    }
+  }
+}
